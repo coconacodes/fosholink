@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fosholink · Round 1 static mockup</title>
+  <meta name="description" content="Static frontend mockup for Fosholink, Aethermind 2026 Round 1. Seeded data only.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Tiro+Bangla&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/screens.css">
+</head>
+<body>
+  <header class="tour" aria-label="Screens in this mockup">
+    <p class="tour-title">Fosholink · static mockup <span>seeded data, no backend</span></p>
+    <nav class="tour-nav" id="tour"></nav>
+  </header>
+  <main class="device" id="app" aria-live="polite"></main>
+  <noscript><p class="noscript">This mockup needs JavaScript turned on to switch screens.</p></noscript>
+
+  <!-- Plain scripts, no build step, no network calls. Order matters. -->
+  <script src="src/data/seed.js"></script>
+  <script src="src/components/util.js"></script>
+  <script src="src/components/icons.js"></script>
+  <script src="src/components/appBar.js"></script>
+  <script src="src/components/verdictChip.js"></script>
+  <script src="src/components/tourNav.js"></script>
+  <script src="src/screens/plotList.js"></script>
+  <script src="src/screens/visitLog.js"></script>
+  <script src="src/screens/confirmation.js"></script>
+  <script src="src/screens/lotVerdict.js"></script>
+  <script src="src/screens/exporterList.js"></script>
+  <script src="src/screens/refusal.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

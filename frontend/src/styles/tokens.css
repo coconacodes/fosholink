@@ -1,0 +1,38 @@
+/* Fosholink design tokens.
+   Type: Tiro Bangla for headings, Hind Siliguri for body. Both cover Bangla and Latin.
+   Colour: four roles. Paper, ink, one accent, and one status role that the
+   Hold / Test / Clear verdicts split into three tones.
+   Grid: 360px base, 20px side margin, 8px spacing step. */
+:root {
+  --paper: #F5F1E8;
+  --ink: #1E2925;
+  --accent: #2D5A4F;
+
+  --status-hold: #A4402E;
+  --status-test: #94650F;
+  --status-clear: #2F6B3E;
+
+  /* Tints are the same four colours at low strength, not new colours. */
+  --ink-60: rgba(30, 41, 37, .62);
+  --ink-12: rgba(30, 41, 37, .12);
+  --ink-06: rgba(30, 41, 37, .06);
+  --accent-10: rgba(45, 90, 79, .10);
+  --paper-shade: #E9E4D8; /* paper with 6% ink, for the page behind the frame */
+  --hold-12: rgba(164, 64, 46, .12);
+  --test-14: rgba(148, 101, 15, .14);
+  --clear-12: rgba(47, 107, 62, .12);
+
+  --font-head: 'Tiro Bangla', 'Noto Serif Bengali', Georgia, serif;
+  --font-body: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+
+  /* Type scale: four sizes only. */
+  --t-xl: 28px;
+  --t-lg: 20px;
+  --t-md: 16px;
+  --t-sm: 13px;
+
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px;
+  --margin: 20px;
+  --radius: 10px;
+  --frame: 360px;
+}

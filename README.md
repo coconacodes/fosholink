@@ -332,25 +332,6 @@ It uses plain HTML, CSS and JavaScript, with no framework, no build step, no dep
 
 ---
 
-## ✅ Rulebook compliance and AI tools used
-
-- ✅ The repository was created after **25 Nov 2026**.
-- ✅ It contains **a static frontend mockup only** (Round 1 exemption, 25 Nov – 5 Dec 2026).
-- ✅ There is **no backend logic, database schema, API integration or AI/ML code** before **11 Dec 2026, 12:00 PM**.
-- ✅ All data is **invented demo data**. Brand names such as “Democyp 10 EC” and “Fosholraja Gold” are fictional, and registration numbers are labelled DEMO.
-
-**AI tools used to build this mockup:**
-
-| Tool | Used for |
-|---|---|
-| **Claude** (Anthropic, claude.ai) | Writing the mockup code, seeded data, documentation, pitch deck and video |
-| **Mobbin MCP** (through Claude) | Finding design references; it returns existing app screenshots and generates nothing |
-| **Codex** (OpenAI) | Setting up a deployment |
-
-No AI model runs inside the mockup.
-
----
-
 ## 📚 Sources
 
 | Claim | Source |

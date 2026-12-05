@@ -163,7 +163,7 @@ Six screens built as a static, clickable prototype at 360 px phone width, using 
 
 | # | Screen | For | What it shows |
 |---|---|---|---|
-| 1 | **Plot list** | Field agent (Bangla) | Today’s plots, each with farmer, crop and the “harvestable for export from” date; the next visit highlighted. |
+| 1 | **Plot list** | Field agent (Bangla) | Today’s plots with a verdict chip on every plot, a Hold · Test · Clear tally, the “harvestable for export from” date, and the next visit lifted to the top. |
 | 2 | **Visit log** | Field agent | A big record button (the recording is **simulated**), a text field “প্যাকেটের নাম লিখুন বা বলুন”, and a “কিছু দেননি” (nothing sprayed) switch. An always-visible offline marker. |
 | 3 | **Confirmation** | Field agent | The sentence as heard (editable), product, registration number, company, DAE line, waiting period with its source, and how the date was worked out. Also the “তালিকায় নেই — পরীক্ষা করুন” (not on the list — test) state. |
 | 4 | **Lot verdict** | Exporter (English) | One verdict chip, every reason, and the source of each. |
@@ -288,13 +288,21 @@ We don’t claim to move the national indicator. We claim a measurable change on
 
 Mobbin had no Bangla or Bangladeshi interface. The closest pattern, Arc Search’s language list (native script above, English below), shaped our bilingual pairing.
 
-**Design system:**
+**Design system** (all values live in `frontend/src/styles/tokens.css`; every screen reads only from it):
 
-- **Type:** Tiro Bangla for headings, Hind Siliguri for body text; both cover Bangla and Latin.
-- **Colour:** paper `#F5F1E8`, ink `#1E2925`, accent `#2D5A4F`, and verdict tones: Hold `#A4402E`, Test `#94650F`, Clear `#2F6B3E`. No gradients, shadows or 3D icons.
-- **Layout:** 360 px base, 20 px margins, 8 px spacing step.
-- **Icons:** hand-drawn inline SVG with a 1.5 px stroke; no icon library.
-- **Accessibility:** colour is never the only signal; every chip shows its word.
+- **Palette:** warm paper `#F6F1E7`, card `#FFFCF6`, ink `#1D2620`, one accent (river teal `#1F5B63`) used once per screen for the primary action, and three verdict tones: Hold clay `#A8432C`, Test turmeric `#A56A0B`, Clear leaf `#3B7646`. The accent can never be mistaken for a verdict.
+- **Type:** Hind Siliguri for all UI text and Tiro Bangla for display moments, both with full Bangla conjunct support. Three sizes only: 22, 16 and 13 px.
+- **Bangla and English in one relationship:** every bilingual label is a fixed pair, with the primary language on top and the other language as a 13 px caption directly under it. Agent screens are Bangla first; exporter screens are English first.
+- **Grid:** 4 px spacing grid, 360 px base, 16 px side margins, 44 px minimum tap targets.
+- **Craft moments:**
+  - The next visit is a lifted card with an ink rule.
+  - The microphone has breathing rings and a live waveform.
+  - Product matches arrive after a short progress bar.
+  - Save has a pressed state, a progress line and a drawn check mark.
+  - Lot reasons read as a timeline.
+  - The exporter sees one bar for the whole week.
+- **States:** empty (before anything is typed), checking (a progress bar that always finishes), found, not on the list, wrong crop, zero entry, saving, saved. No spinner loops forever.
+- **Never used:** gradients, glassmorphism, 3D icons, emoji in the interface, stock photos, a default framework palette, or the word “safe”.
 
 ---
 
@@ -322,13 +330,32 @@ fosholink/
     ├── LICENSE
     └── src/
         ├── data/seed.js     all invented demo data
-        ├── components/      icons, top bar, verdict chip, screen switcher
+        ├── components/      helpers, icons, top bar, verdict chip, screen picker
         ├── screens/         one file per screen (1–6)
-        ├── styles/          tokens.css, base.css, screens.css
+        ├── styles/          tokens.css, base.css, components.css, screens.css
         └── main.js          hash router
 ```
 
 It uses plain HTML, CSS and JavaScript, with no framework, no build step, no dependencies, no network calls and no storage. Refreshing the page resets the mockup.
+
+---
+
+## ✅ Rulebook compliance and AI tools used
+
+- ✅ The repository was created after **25 Nov 2026**.
+- ✅ It contains **a static frontend mockup only** (Round 1 exemption, 25 Nov – 5 Dec 2026).
+- ✅ There is **no backend logic, database schema, API integration or AI/ML code** before **11 Dec 2026, 12:00 PM**.
+- ✅ All data is **invented demo data**. Brand names such as “Democyp 10 EC” and “Fosholraja Gold” are fictional, and registration numbers are labelled DEMO.
+
+**AI tools used to build this mockup:**
+
+| Tool | Used for |
+|---|---|
+| **Claude** (Anthropic, claude.ai) | Writing the mockup code, seeded data, documentation, pitch deck and video |
+| **Mobbin MCP** (through Claude) | Finding design references; it returns existing app screenshots and generates nothing |
+| **Codex** (OpenAI) | Setting up a deployment |
+
+No AI model runs inside the mockup.
 
 ---
 

@@ -3,30 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Fosholink · Round 1 static mockup</title>
-  <meta name="description" content="Static frontend mockup for Fosholink, Aethermind 2026 Round 1. Seeded data only.">
+  <meta name="theme-color" content="#F6F1E7">
+  <title>Fosholink · Know what touched your harvest</title>
+  <meta name="description" content="Fosholink Round 1 static mockup: Bangla spray records checked against DAE’s list, with a Hold, Test or Clear verdict for every lot. Invented data, no backend.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Tiro+Bangla&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/styles/tokens.css">
   <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/components.css">
   <link rel="stylesheet" href="src/styles/screens.css">
 </head>
 <body>
-  <header class="tour" aria-label="Screens in this mockup">
-    <p class="tour-title">Fosholink · static mockup <span>seeded data, no backend</span></p>
-    <nav class="tour-nav" id="tour"></nav>
-  </header>
+  <div class="strip">
+    <p class="strip-label"><b>Fosholink</b> · Round 1 mockup · demo data, no backend</p>
+    <button class="strip-btn picker" id="picker" type="button">Screens <span id="pickerCount">1 / 6</span></button>
+  </div>
+  <nav class="tour" id="tour" aria-label="Screens in this mockup"></nav>
   <main class="device" id="app" aria-live="polite"></main>
-  <noscript><p class="noscript">This mockup needs JavaScript turned on to switch screens.</p></noscript>
-
-  <!-- Plain scripts, no build step, no network calls. Order matters. -->
+  <noscript><p style="padding:16px">This mockup needs JavaScript to switch screens.</p></noscript>
   <script src="src/data/seed.js"></script>
   <script src="src/components/util.js"></script>
   <script src="src/components/icons.js"></script>
   <script src="src/components/appBar.js"></script>
-  <script src="src/components/verdictChip.js"></script>
-  <script src="src/components/tourNav.js"></script>
+  <script src="src/components/verdict.js"></script>
+  <script src="src/components/picker.js"></script>
   <script src="src/screens/plotList.js"></script>
   <script src="src/screens/visitLog.js"></script>
   <script src="src/screens/confirmation.js"></script>

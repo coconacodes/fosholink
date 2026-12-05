@@ -1,42 +1,37 @@
-/* Screen 4 · Lot verdict, the core output. One lot, one chip,
-   every reason with its source. No "safe", no certification language. */
-window.FL = window.FL || {};
-FL.screens = FL.screens || {};
+/* Screen 4 · Lot verdict. The verdict is the first thing the eye hits;
+   every reason comes with its source. No "safe", no certification language. */
+window.FL = window.FL || {}; FL.screens = FL.screens || {};
 
-FL.screens.lotVerdict = function (params) {
-  var lot = FL.seed.lots.filter(function (l) { return l.id === params.id; })[0] || FL.seed.lots[2];
-  var t = FL.verdictText[lot.verdict];
-  var subline = {
-    hold: 'এই লট কিনবেন না বা পাঠাবেন না <span lang="en">Don’t buy or ship this lot.</span>',
-    test: 'পাঠানোর আগে ল্যাবে পরীক্ষা করুন <span lang="en">Send it to the lab before shipping.</span>',
-    clear: 'রেকর্ডে সমস্যা নেই — ল্যাব ফলাফল নয় <span lang="en">No problem in the record. This is not a lab result.</span>'
-  }[lot.verdict];
-
-  var reasons = lot.reasons.map(function (r, i) {
-    return '<li class="reason">' +
-      '<span class="reason-n">' + (i + 1) + '</span>' +
-      '<div><p class="reason-en">' + r.en + '</p>' +
-      '<p class="reason-bn">' + r.bn + '</p>' +
-      '<p class="reason-src">Source: ' + r.src + '</p></div></li>';
-  }).join('');
-
-  return '' +
-    FL.appBar({ title: 'Lot ' + lot.id, sub: lot.farmer + ' · ' + lot.crop, back: '#/exporter', lang: 'en' }) +
-    '<section class="screen verdict verdict-' + lot.verdict + '">' +
-      '<div class="v-head">' +
-        FL.verdictChip(lot.verdict, 'lg') +
-        '<p class="v-bn">' + t.bn + '</p>' +
-      '</div>' +
-      '<p class="v-sub">' + subline + '</p>' +
-      '<dl class="lot-meta">' +
-        '<div><dt>Farmer</dt><dd>' + lot.farmer + '</dd></div>' +
-        '<div><dt>Crop</dt><dd>' + lot.crop + '</dd></div>' +
-        '<div><dt>Harvest</dt><dd>' + lot.harvest + '</dd></div>' +
-        '<div><dt>Plot</dt><dd>' + lot.plot + '</dd></div>' +
-      '</dl>' +
-      '<p class="section-h">' + (lot.reasons.length === 1 ? 'Why' : 'Why · ' + lot.reasons.length + ' reasons') + '</p>' +
-      '<ol class="reasons">' + reasons + '</ol>' +
-      '<p class="v-foot">The verdict comes from fixed rules on the spray record. It is a testing priority, not a residue result.</p>' +
-      FL.demoNote() +
-    '</section>';
+FL.screens.lotVerdict = function (q) {
+  const l = FL.lot(q.id) || FL.lot('L-0390'), V = FL.V[l.verdict], c = FL.crop(l.crop), p = FL.plot(l.plot);
+  const head = { hold: 'Don’t buy or ship this lot.', test: 'Send it to the lab before shipping.', clear: 'No problem in the record.' }[l.verdict];
+  const reasons = l.reasons.map((r, i) => `
+    <li class="rsn"><span class="rsn-n ${l.verdict}">${i + 1}</span>
+      <div><p class="rsn-en">${r.en}</p><p class="rsn-bn">${r.bn}</p><p class="rsn-src">${FL.icon.doc(13)}${r.src}</p></div></li>`).join('');
+  return `${FL.appBar({ title: `Lot ${l.id}`, sub: `${l.farmer} · ${c.en}`, back: '#/exporter', en: true })}
+  <section class="pad verdict">
+    <div class="vhero card ${l.verdict}">
+      <div class="vhero-top">${FL.chip(l.verdict, true)}<span class="vhero-bn">${V.bn}</span></div>
+      <p class="vhero-head">${head}</p>
+      ${l.verdict === 'clear' ? '<p class="vhero-note">Not a lab result. Lowest testing priority.</p>' : `<p class="vhero-note">${V.actBn}</p>`}
+    </div>
+    <dl class="meta">
+      <div><dt>Farmer</dt><dd>${l.farmer}</dd></div>
+      <div><dt>Crop</dt><dd>${c.en} <span>· ${c.bn}</span></dd></div>
+      <div><dt>Harvest</dt><dd>${FL.enDate(l.harvest)} 2026</dd></div>
+      <div><dt>Plot</dt><dd>${p.id} · ${p.village}</dd></div>
+    </dl>
+    <p class="label">Why <span>· ${l.reasons.length} ${l.reasons.length === 1 ? 'reason' : 'reasons'}</span></p>
+    <ol class="rsns">${reasons}</ol>
+    <p class="cap rule-note">The verdict comes from fixed rules on the spray record: registration, crop, waiting period and record gaps. It sets testing priority; it is not a residue result.</p>
+    ${FL.demoNote(true)}
+  </section>
+  <div class="dock"><button class="btn btn-primary" id="share" type="button">Share lot record <span class="en">with the buyer</span></button></div>`;
+};
+FL.screens.lotVerdict.mount = function () {
+  document.getElementById('share').addEventListener('click', () => {
+    const dev = document.getElementById('app'), t = document.createElement('div');
+    t.innerHTML = `<div class="toast" role="status">${FL.icon.doc(16)}<span>Demo only: the real app shares a read-only link to this record.</span></div>`;
+    dev.appendChild(t); setTimeout(() => t.remove(), 3700);
+  });
 };

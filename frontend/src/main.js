@@ -1,45 +1,27 @@
-/* Hash router. Renders one screen into the phone frame. No network calls,
-   no storage: refreshing the page resets the mockup. */
+/* Hash router with a short enter transition. No network, no storage. */
 (function () {
-  var routes = [
-    { re: /^#\/plots$/,          n: 1, screen: 'plotList' },
-    { re: /^#\/log$/,            n: 2, screen: 'visitLog' },
-    { re: /^#\/confirm$/,        n: 3, screen: 'confirmation' },
-    { re: /^#\/lot\/([\w-]+)$/,  n: 4, screen: 'lotVerdict', key: 'id' },
-    { re: /^#\/exporter$/,       n: 5, screen: 'exporterList' },
-    { re: /^#\/refusal$/,        n: 6, screen: 'refusal' }
+  const routes = [
+    { re: /^#\/plots$/, n: 1, s: 'plotList' },
+    { re: /^#\/log$/, n: 2, s: 'visitLog' },
+    { re: /^#\/confirm$/, n: 3, s: 'confirmation' },
+    { re: /^#\/lot\/([\w-]+)$/, n: 4, s: 'lotVerdict', key: 'id' },
+    { re: /^#\/exporter$/, n: 5, s: 'exporterList' },
+    { re: /^#\/refusal$/, n: 6, s: 'refusal' }
   ];
-
-  function parse(hash) {
-    var parts = (hash || '').split('?');
-    var params = {};
-    (parts[1] || '').split('&').forEach(function (kv) {
-      if (!kv) return;
-      var p = kv.split('=');
-      params[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || '');
-    });
-    return { path: parts[0], params: params };
-  }
-
+  const parse = h => { const [path, qs] = (h || '').split('?'); const q = {}; (qs || '').split('&').filter(Boolean).forEach(kv => { const [k, v] = kv.split('='); q[decodeURIComponent(k)] = decodeURIComponent(v || ''); }); return { path, q }; };
   function render() {
-    var h = parse(window.location.hash);
-    var route = null, m = null;
-    for (var i = 0; i < routes.length; i++) {
-      m = h.path.match(routes[i].re);
-      if (m) { route = routes[i]; break; }
-    }
-    if (!route) { window.location.replace('#/plots'); return; }
-    if (route.key) h.params[route.key] = m[1];
-
-    var app = document.getElementById('app');
-    var screen = FL.screens[route.screen];
-    app.innerHTML = screen(h.params);
-    app.scrollTop = 0; window.scrollTo(0, 0);
-    if (screen.mount) screen.mount(h.params);
-    FL.renderTour(route.n);
-    document.documentElement.lang = route.n === 4 || route.n === 5 ? 'en' : 'bn';
+    const { path, q } = parse(location.hash); let r, m;
+    for (const x of routes) { m = path.match(x.re); if (m) { r = x; break; } }
+    if (!r) { location.replace('#/plots'); return; }
+    if (r.key) q[r.key] = m[1];
+    const app = document.getElementById('app');
+    app.innerHTML = `<div class="view enter">${FL.screens[r.s](q)}</div>`;
+    FL.watchBar();
+    if (FL.screens[r.s].mount) FL.screens[r.s].mount(q);
+    FL.renderTour(r.n);
+    document.documentElement.lang = (r.n === 4 || r.n === 5) ? 'en' : 'bn';
   }
-
   window.addEventListener('hashchange', render);
+  document.getElementById('picker').addEventListener('click', FL.openPicker);
   render();
 })();

@@ -1,19 +1,21 @@
-/* Small helpers. No network, no storage. */
 window.FL = window.FL || {};
-
-FL.esc = function (s) {
-  return String(s).replace(/[&<>"']/g, function (c) {
-    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-  });
-};
-
-FL.go = function (hash) { window.location.hash = hash; };
-
-FL.demoNote = function () {
-  return '<p class="demo-note">ডেমো ডেটা · Invented data for the mockup</p>';
-};
-
-/* Bangla digits for Bangla-first screens. */
-FL.bnNum = function (n) {
-  return String(n).replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; });
-};
+FL.esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+FL.bn = n => String(n).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+FL.go = h => { window.location.hash = h; };
+const BN_MONTH = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const BN_DAY = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+const EN_MONTH = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+FL.d = iso => new Date(iso + 'T00:00:00');
+FL.iso = dt => dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+FL.addDays = (iso, n) => { const x = FL.d(iso); x.setDate(x.getDate() + n); return FL.iso(x); };
+FL.daysBetween = (a, b) => Math.round((FL.d(b) - FL.d(a)) / 864e5);
+FL.bnDate = (iso, withDay) => { const x = FL.d(iso); return FL.bn(x.getDate()) + ' ' + BN_MONTH[x.getMonth()] + (withDay ? ', ' + BN_DAY[x.getDay()] : ''); };
+FL.enDate = iso => { const x = FL.d(iso); return x.getDate() + ' ' + EN_MONTH[x.getMonth()]; };
+FL.bi = (a, b, en2) => `<span class="bi"><span class="bi-bn">${a}</span><span class="bi-en"${en2 ? '' : ' lang="en"'}>${b}</span></span>`;
+FL.demoNote = (en) => `<p class="demo-note">${en ? 'Invented data for the Round 1 mockup' : 'ডেমো ডেটা · Invented data for the Round 1 mockup'}</p>`;
+FL.lot = id => FL.seed.lots.find(l => l.id === id);
+FL.plot = id => FL.seed.plots.find(p => p.id === id) || FL.seed.plots[0];
+FL.crop = k => FL.seed.crops[k];
+/* Match a typed or spoken name to the demo list: plain keyword lookup on seeded data. */
+FL.match = text => { const t = String(text).toLowerCase(); return FL.seed.products.find(p => p.keys.some(k => t.includes(k.toLowerCase()))) || null; };
+FL.wait = ms => new Promise(r => setTimeout(r, ms));

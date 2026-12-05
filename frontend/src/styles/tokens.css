@@ -1,38 +1,53 @@
-/* Fosholink design tokens.
-   Type: Tiro Bangla for headings, Hind Siliguri for body. Both cover Bangla and Latin.
-   Colour: four roles. Paper, ink, one accent, and one status role that the
-   Hold / Test / Clear verdicts split into three tones.
-   Grid: 360px base, 20px side margin, 8px spacing step. */
+/* Fosholink design tokens. Every screen and component reads from these.
+
+   Palette: warm paper and ink, one accent (river teal), and three verdict tones.
+   Why river teal: it reads as calm and trustworthy, and it can never be
+   confused with Clear (leaf green), Test (turmeric) or Hold (clay).
+
+   Type: Hind Siliguri for all UI text (Bangla + Latin), Tiro Bangla for the
+   few display moments. Three sizes only: 22 / 16 / 13.
+
+   Grid: everything sits on a 4px grid. */
 :root {
-  --paper: #F5F1E8;
-  --ink: #1E2925;
-  --accent: #2D5A4F;
+  /* surfaces */
+  --paper: #F6F1E7;          /* app background, sun-faded paper */
+  --surface: #FFFCF6;        /* cards */
+  --sunk: #EFE8DA;           /* wells, inputs, skeletons */
+  --line: #E2D8C5;           /* hairlines */
+  --line-strong: #CFC3AC;
 
-  --status-hold: #A4402E;
-  --status-test: #94650F;
-  --status-clear: #2F6B3E;
+  /* text */
+  --ink: #1D2620;            /* primary text, 13.9:1 on paper */
+  --ink-2: #545B52;          /* secondary text, 6.3:1 on paper */
+  --ink-3: #6F7468;          /* captions, 4.6:1 on paper */
 
-  /* Tints are the same four colours at low strength, not new colours. */
-  --ink-60: rgba(30, 41, 37, .62);
-  --ink-12: rgba(30, 41, 37, .12);
-  --ink-06: rgba(30, 41, 37, .06);
-  --accent-10: rgba(45, 90, 79, .10);
-  --paper-shade: #E9E4D8; /* paper with 6% ink, for the page behind the frame */
-  --hold-12: rgba(164, 64, 46, .12);
-  --test-14: rgba(148, 101, 15, .14);
-  --clear-12: rgba(47, 107, 62, .12);
+  /* the one accent */
+  --accent: #1F5B63;         /* river teal */
+  --accent-press: #17474E;
+  --accent-wash: #E2ECEB;
+  --on-accent: #FFFCF6;
 
-  --font-head: 'Tiro Bangla', 'Noto Serif Bengali', Georgia, serif;
-  --font-body: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  /* verdicts: tone, wash, and text-on-wash */
+  --hold: #A8432C;  --hold-wash: #F6E1D9;  --hold-ink: #7E2F1E;
+  --test: #A56A0B;  --test-wash: #F6E7C6;  --test-ink: #6F4706;
+  --clear: #3B7646; --clear-wash: #DDEBD9; --clear-ink: #285532;
 
-  /* Type scale: four sizes only. */
-  --t-xl: 28px;
-  --t-lg: 20px;
-  --t-md: 16px;
-  --t-sm: 13px;
+  /* type */
+  --font-ui: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif;
+  --font-display: 'Tiro Bangla', 'Noto Serif Bengali', Georgia, serif;
+  --t1: 22px; --lh1: 28px;   /* titles, the verdict */
+  --t2: 16px; --lh2: 24px;   /* body, buttons */
+  --t3: 13px; --lh3: 18px;   /* captions, English under Bangla */
 
-  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px;
-  --margin: 20px;
-  --radius: 10px;
+  /* 4px grid */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px;
+
+  --r-sm: 8px; --r: 12px; --r-lg: 16px; --r-pill: 999px;
+  --lift: 0 1px 0 rgba(29, 38, 32, .04), 0 8px 20px -14px rgba(29, 38, 32, .35);
+  --lift-hi: 0 1px 0 rgba(29, 38, 32, .05), 0 14px 28px -16px rgba(29, 38, 32, .45);
+
+  --tap: 44px;               /* minimum tap target */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --fast: 140ms; --base: 220ms; --slow: 420ms;
   --frame: 360px;
 }

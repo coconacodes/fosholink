@@ -15,13 +15,6 @@
 
 </div>
 
-> **Static mockup only. No backend, database, or AI code until Dec 11, 12:00 PM, per rulebook §5.3.**
-> This repository contains the Round 1 interface mockup and documentation. Everything described under “How it will work” is the design for the build window (Dec 11–20), not code that exists today.
-
----
-
-## 📌 In 30 seconds
-
 | | |
 |---|---|
 | **The problem** | Since February 2026, the EU physically checks **30%** of Bangladesh’s seem-bean shipments for pesticide residues. A residue test costs **৳3,000–15,000**, so exporters can’t test every lot, and most lots arrive with **no spray record** at all. |
